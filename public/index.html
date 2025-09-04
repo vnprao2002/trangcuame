@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trang Tuyên Truyền Sức Khỏe – Mầm Non</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    :root{
+      --pink:#ff9ac6; --pink-2:#ffc5dd; --mint:#b9f3e4; --mint-2:#d8fff6;
+      --vio:#9bb4ff; --vio-2:#e1e9ff; --sun:#ffe27a; --ink:#2d3355; --bg:#fff7fb;
+    }
+    html,body{background:var(--bg); color:var(--ink);}    
+    body{font-family:"Baloo 2", system-ui, -apple-system, Segoe UI, Roboto, Arial;}
+
+    .card, .btn, .form-control, .toast, .modal-content{border-radius:1.25rem;}
+    .badge-round{border-radius:999px;}
+
+    .navbar{backdrop-filter:saturate(140%) blur(6px);} 
+    .navbar .btn{border-radius:999px}
+
+    .hero{background:
+      radial-gradient(1200px 300px at 20% -50%, var(--vio-2), transparent),
+      radial-gradient(1200px 300px at 80% -50%, var(--mint-2), transparent),
+      linear-gradient(180deg, #fff, var(--bg));
+      position:relative;overflow:hidden;}
+    .bubble{position:absolute;opacity:.8;filter:drop-shadow(0 3px 6px rgba(0,0,0,.1));}
+    .bubble svg{width:80px;height:80px;}
+    .float-slow{animation:float 8s ease-in-out infinite;}
+    .float-fast{animation:float 5s ease-in-out infinite;}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+    .section-title{font-weight:700; letter-spacing:.5px}
+    .chip{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:2px dashed var(--vio);padding:.35rem .8rem;border-radius:999px}
+
+    .cute-list li{margin:.45rem 0; transition:background .2s, transform .1s; padding:.25rem .4rem; border-radius:.8rem}
+    .cute-list li::marker{content:"🟣 ";}
+    .cute-list li:hover{background:#ffffffb8; transform:translateY(-1px)}
+
+    .quiz-card{border:3px solid var(--vio); background:#fff; transition:transform .2s, box-shadow .2s}
+    .quiz-card:hover{transform:translateY(-3px); box-shadow:0 .75rem 1.5rem rgba(0,0,0,.08)}
+
+    /* Hover effects for cards & buttons */
+    .card.hoverable{transition:transform .2s, box-shadow .2s}
+    .card.hoverable:hover{transform:translateY(-4px) scale(1.01); box-shadow:0 1rem 2rem rgba(0,0,0,.12)}
+    .btn-glow{transition:transform .15s, box-shadow .15s}
+    .btn-glow:hover{transform:translateY(-2px); box-shadow:0 .5rem 1rem rgba(0,0,0,.12)}
+
+    footer{background:linear-gradient(180deg, transparent, #fff)}
+
+    .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;}
+    .confetti i{position:absolute;top:-10px;width:10px;height:14px;border-radius:3px;opacity:.85;animation:drop 3.8s linear infinite;}
+    @keyframes drop{to{transform:translateY(110vh) rotate(360deg)}}
+
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+
+    /* Router visibility */
+    .page{display:none}
+    .page.active{display:block}
+
+    /* Banner carousel styling */
+    #dengueBanner {
+      margin-bottom: 2rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+    }
+    
+    #dengueBanner .carousel-caption {
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.7));
+      border-radius: 0 0 1.25rem 1.25rem;
+      padding: 2rem 1.5rem 1.5rem;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+    
+    #dengueBanner .carousel-caption h5 {
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    #dengueBanner .carousel-caption p {
+      color: #f8f9fa;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    #dengueBanner .carousel-indicators {
+      bottom: 1rem;
+    }
+    
+    #dengueBanner .carousel-indicators button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.5);
+      border: 2px solid #fff;
+    }
+    
+    #dengueBanner .carousel-indicators button.active {
+      background-color: var(--pink);
+      border-color: var(--pink);
+    }
+    
+    #dengueBanner .carousel-control-prev,
+    #dengueBanner .carousel-control-next {
+      width: 5%;
+      background: linear-gradient(90deg, rgba(0,0,0,0.3), transparent);
+    }
+    
+    #dengueBanner .carousel-control-next {
+      background: linear-gradient(270deg, rgba(0,0,0,0.3), transparent);
+    }
+    
+    #dengueBanner .carousel-control-prev-icon,
+    #dengueBanner .carousel-control-next-icon {
+      width: 2rem;
+      height: 2rem;
+      background-color: var(--pink);
+      border-radius: 50%;
+    }
+
+    /* HFMD Gallery styling */
+    #hfmdGallery {
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+      background: linear-gradient(135deg, var(--mint-2), var(--vio-2));
+    }
+    
+    #hfmdGallery .carousel-caption {
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.7));
+      border-radius: 0 0 1.25rem 1.25rem;
+      padding: 2rem 1.5rem 1.5rem;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+    
+    #hfmdGallery .carousel-caption h5 {
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    #hfmdGallery .carousel-caption p {
+      color: #f8f9fa;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    #hfmdGallery .carousel-indicators {
+      bottom: 1rem;
+    }
+    
+    #hfmdGallery .carousel-indicators button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.5);
+      border: 2px solid #fff;
+    }
+    
+    #hfmdGallery .carousel-indicators button.active {
+      background-color: var(--vio);
+      border-color: var(--vio);
+    }
+    
+    #hfmdGallery .carousel-control-prev,
+    #hfmdGallery .carousel-control-next {
+      width: 5%;
+      background: linear-gradient(90deg, rgba(0,0,0,0.3), transparent);
+    }
+    
+    #hfmdGallery .carousel-control-next {
+      background: linear-gradient(270deg, rgba(0,0,0,0.3), transparent);
+    }
+    
+    #hfmdGallery .carousel-control-prev-icon,
+    #hfmdGallery .carousel-control-next-icon {
+      width: 2rem;
+      height: 2rem;
+      background-color: var(--vio);
+      border-radius: 50%;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 575.98px){
+      .display-5{font-size:1.85rem}
+      .lead{font-size:1.05rem}
+      .btn-lg{padding:.6rem 1rem; font-size:1rem}
+      .card-body{padding:1rem}
+      .navbar-brand span.fs-3{font-size:1.4rem!important}
+      
+      #dengueBanner .carousel-caption {
+        padding: 1rem;
+      }
+      
+      #dengueBanner .carousel-caption h5 {
+        font-size: 1rem;
+      }
+      
+      #dengueBanner .carousel-caption p {
+        font-size: 0.85rem;
+      }
+      
+      #hfmdGallery .carousel-caption {
+        padding: 1rem;
+      }
+      
+      #hfmdGallery .carousel-caption h5 {
+        font-size: 1rem;
+      }
+      
+      #hfmdGallery .carousel-caption p {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <span class="fs-3">🧼</span>
+        <span class="ms-2 fw-bold">Tuyên truyền mầm non</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hfmd">Tay Chân Miệng</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dengue">Sốt Xuất Huyết</a></li>
+        </ul>
+        <button id="btnPrint" class="btn btn-primary ms-lg-3 btn-glow"><i class="fa-solid fa-print me-2"></i>In/ Lưu PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE: HOME -->
+  <main id="page-home" class="page active">
+    <header class="hero py-5">
+      <div class="container position-relative">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="chip mb-3">👶 Trẻ 5–6 tuổi • 👩‍👧 Phụ huynh • 👩‍🏫 Giáo viên</div>
+            <h1 class="display-5 fw-bold mb-3">Chọn chủ đề tuyên truyền</h1>
+            <p class="lead mb-4">Giao diện dễ thương, tươi sáng – phù hợp trẻ mầm non.</p>
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <a class="text-decoration-none" href="#hfmd">
+                  <div class="card border-0 shadow h-100 hoverable">
+                    <div class="card-body d-flex align-items-center gap-3">
+                      <div class="fs-1">🖐️🦶</div>
+                      <div>
+                        <h5 class="mb-1">Tay Chân Miệng</h5>
+                        <small>Rửa tay – Đồ chơi sạch</small>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-12 col-sm-6">
+                <a class="text-decoration-none" href="#dengue">
+                  <div class="card border-0 shadow h-100 hoverable">
+                    <div class="card-body d-flex align-items-center gap-3">
+                      <div class="fs-1">🦟</div>
+                      <div>
+                        <h5 class="mb-1">Sốt Xuất Huyết</h5>
+                        <small>Diệt lăng quăng – Không muỗi vằn</small>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img src="https://cdn.jsdelivr.net/gh/tabler/tabler-icons/icons/outline/hand-wash.svg" alt="Rửa tay" class="img-fluid" style="max-height:300px;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble float-slow" style="left:6%; top:20%"> 
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="var(--mint)"/><stop offset="1" stop-color="var(--vio)"/></linearGradient>
+          </defs>
+          <circle cx="40" cy="40" r="36" fill="url(#g1)"/>
+        </svg>
+      </div>
+      <div class="bubble float-fast" style="right:4%; top:30%">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="var(--pink)"/><stop offset="1" stop-color="var(--sun)"/></linearGradient>
+          </defs>
+          <rect x="8" y="8" width="64" height="64" rx="18" fill="url(#g2)"/>
+        </svg>
+      </div>
+    </header>
+  </main>
+
+  <!-- PAGE: HFMD (original content kept) -->
+  <section id="page-hfmd" class="page">
+    <div class="container pt-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="mb-0">Bệnh Tay Chân Miệng</h2>
+        <a class="btn btn-outline-secondary btn-sm btn-glow" href="#"><i class="fa-solid fa-house me-2"></i>Trang chủ</a>
+      </div>
+    </div>
+
+    <!-- ====== (Original HFMD hero + sections pasted in) ====== -->
+    <header class="hero py-5 py-lg-6">
+      <div class="container position-relative">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="chip mb-3 animate__animated animate__fadeInDown"><span class="fs-5">👶 5–6 tuổi • 👩‍👧 Phụ huynh • 👩‍🏫 Giáo viên</span></div>
+            <h1 class="display-5 fw-bold mb-3 animate__animated animate__fadeInUp">Cùng bé học cách <span class="text-primary">phòng bệnh tay chân miệng</span>!</h1>
+            <p class="lead">Rửa tay sạch – nhà cửa sạch – đồ chơi sạch. Trang web này giúp các bé hiểu dễ dàng với hình minh hoạ và trò chơi nhỏ.</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="#about" class="btn btn-warning btn-lg animate__animated animate__pulse animate__infinite btn-glow">Bắt đầu nào! ✨</a>
+              
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img src="https://res.cloudinary.com/djrow5ud9/image/upload/v1756961984/hinhruatay_ejjdk9.jpg" alt="Rửa tay" class="img-fluid" style="max-height:300px;" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Image Gallery Section -->
+    <section class="py-4 bg-white">
+      <div class="container">
+        <h3 class="section-title text-center mb-4">Hình ảnh minh họa</h3>
+        <div id="hfmdGallery" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#hfmdGallery" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#hfmdGallery" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#hfmdGallery" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="taychanmieng1.jpg" class="d-block w-100" alt="Hình ảnh tay chân miệng 1" style="height: 350px; object-fit: contain; background-color: #f8f9fa;">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Rửa tay sạch sẽ</h5>
+                <p>Bước đầu tiên phòng bệnh tay chân miệng</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="taychanmieng2.jpg" class="d-block w-100" alt="Hình ảnh tay chân miệng 2" style="height: 350px; object-fit: contain; background-color: #f8f9fa;">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Vệ sinh đồ chơi</h5>
+                <p>Làm sạch đồ chơi hằng ngày</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="taychanmieng3.jpg" class="d-block w-100" alt="Hình ảnh tay chân miệng 3" style="height: 350px; object-fit: contain; background-color: #f8f9fa;">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Môi trường sạch sẽ</h5>
+                <p>Giữ nhà cửa và lớp học sạch sẽ</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#hfmdGallery" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#hfmdGallery" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-5">
+      <div class="container">
+        <h2 class="section-title mb-3">1) Nguyên nhân & cách lây truyền</h2>
+        <p class="mb-4">Bệnh tay chân miệng do <strong>virus đường ruột</strong> (thường là <em>Coxsackie A16</em>, <em>Enterovirus 71</em>) gây ra. Lây chủ yếu theo <strong>đường tiêu hoá</strong> qua nước bọt, dịch mũi họng, mụn nước, phân của người bệnh hoặc đồ dùng/đồ chơi nhiễm bẩn. Bệnh tăng vào các tháng <strong>3–5</strong> và <strong>9–11</strong>, thường gặp ở trẻ <strong>dưới 5 tuổi</strong>.</p>
+        <div class="row g-3">
+          <div class="col-12 col-md-4"><div class="card border-0 shadow h-100 hoverable" data-bs-toggle="popover" data-bs-content="Rửa đồ chơi hằng ngày giúp giảm lây nhiễm."><div class="card-body"><div class="fs-2">🧸</div><h5 class="card-title mt-2">Đồ chơi bẩn</h5><p class="card-text">Bé chạm đồ chơi nhiễm bẩn rồi đưa tay lên miệng.</p></div></div></div>
+          <div class="col-12 col-md-4"><div class="card border-0 shadow h-100 hoverable" data-bs-toggle="popover" data-bs-content="Tránh dùng chung khăn, ly, muỗng."><div class="card-body"><div class="fs-2">🤝</div><h5 class="card-title mt-2">Tiếp xúc gần</h5><p class="card-text">Giọt bắn, ôm hôn, dùng chung vật dụng…</p></div></div></div>
+          <div class="col-12 col-md-4"><div class="card border-0 shadow h-100 hoverable" data-bs-toggle="popover" data-bs-content="Rửa tay sau vệ sinh/ thay tã."><div class="card-body"><div class="fs-2">🚽</div><h5 class="card-title mt-2">Vệ sinh tay kém</h5><p class="card-text">Không rửa tay sau khi đi vệ sinh/ thay tã cho trẻ.</p></div></div></div>
+        </div>
+        <div class="alert alert-warning mt-4 rounded-4"><strong>Lưu ý:</strong> Khi thấy lớp/nhà có ca bệnh, cần <strong>vệ sinh bề mặt hằng ngày</strong> và <strong>theo dõi triệu chứng</strong> cho trẻ trong 10 ngày.</div>
+      </div>
+    </section>
+
+    <section id="symptoms" class="py-5 bg-white">
+      <div class="container">
+        <h2 class="section-title mb-3">2) Biểu hiện của bệnh</h2>
+        <div class="row g-4">
+          <div class="col-md-4"><div class="card quiz-card h-100"><div class="card-body"><div class="fs-1">🤒</div><h5 class="mt-2">Sốt, đau họng</h5><p>Trẻ có thể sốt nhẹ đến sốt cao, mệt mỏi, chán ăn.</p></div></div></div>
+          <div class="col-md-4"><div class="card quiz-card h-100"><div class="card-body"><div class="fs-1">👅</div><h5 class="mt-2">Loét miệng</h5><p>Nốt phỏng nước trong miệng/ lưỡi gây đau rát, khó ăn uống.</p></div></div></div>
+          <div class="col-md-4"><div class="card quiz-card h-100"><div class="card-body"><div class="fs-1">🖐️🦶</div><h5 class="mt-2">Ban ở tay & chân</h5><p>Nổi ban/ phỏng nước ở lòng bàn tay, chân, gối, mông.</p></div></div></div>
+        </div>
+        <div class="mt-4 p-3 rounded-4" style="background: #fff8d9; border:2px dashed var(--sun)"><strong>Dấu hiệu nặng cần đi khám ngay:</strong> giật mình, run chi, ngủ gà, sốt cao không hạ, thở nhanh/ mạch nhanh, co giật.</div>
+      </div>
+    </section>
+
+    <section id="prevention" class="py-5">
+      <div class="container">
+        <h2 class="section-title mb-3">3) Phòng chống bệnh tay chân miệng</h2>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <ul class="cute-list fs-5">
+              <li><span class="badge bg-primary badge-round me-2">1</span>Rửa tay với xà phòng trước khi ăn, sau khi đi vệ sinh/ thay tã.</li>
+              <li><span class="badge bg-success badge-round me-2">2</span>Vệ sinh đồ chơi, tay nắm cửa, mặt bàn mỗi ngày bằng dung dịch sát khuẩn.</li>
+              <li><span class="badge bg-warning text-dark badge-round me-2">3</span>Không cho trẻ ngậm mút đồ chơi; không dùng chung khăn, ly, muỗng.</li>
+              <li><span class="badge bg-info text-dark badge-round me-2">4</span>Giữ phòng học/ nhà ở thoáng mát, sạch sẽ.</li>
+              <li><span class="badge bg-danger badge-round me-2">5</span>Cách ly trẻ bệnh <strong>7–10 ngày</strong>, đưa đi khám khi có dấu hiệu nặng.</li>
+            </ul>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+              <button class="btn btn-primary btn-glow" id="btnChecklist"><i class="fa-solid fa-check-double me-2"></i>Checklist làm sạch hôm nay</button>
+              <button class="btn btn-outline-secondary btn-glow" id="btnSticker"><i class="fa-solid fa-star me-2"></i>Tặng sticker cho bé</button>
+            </div>
+          </div>
+          <div class="col-lg-5"><div class="card border-0 shadow hoverable" data-bs-toggle="popover" data-bs-content="Cùng đọc to 3 lần với bé nhé!"><div class="card-body"><h5 class="fw-bold mb-3">Khẩu hiệu dễ nhớ</h5><p class="fs-5">👉 <strong>"Rửa tay sạch – nhà cửa sạch – đồ chơi sạch"</strong></p><p class="mb-0">Cả lớp cùng đọc to 3 lần nhé! 📢</p></div></div></div>
+        </div>
+        <div class="accordion mt-4" id="accTips">
+          <div class="accordion-item"><h2 class="accordion-header" id="h1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1" aria-expanded="true" aria-controls="c1">Hướng dẫn vệ sinh đồ chơi</button></h2><div id="c1" class="accordion-collapse collapse show" aria-labelledby="h1" data-bs-parent="#accTips"><div class="accordion-body">Rửa đồ chơi bằng xà phòng, tráng nước sạch, lau khô. Với bề mặt lớn, dùng dung dịch chứa <em>chlorine</em> theo hướng dẫn, lau ướt 1–2 phút rồi lau khô.</div></div></div>
+          <div class="accordion-item"><h2 class="accordion-header" id="h2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2" aria-expanded="false" aria-controls="c2">Khi lớp có ca bệnh</button></h2><div id="c2" class="accordion-collapse collapse" aria-labelledby="h2" data-bs-parent="#accTips"><div class="accordion-body">Thông báo phụ huynh, tăng tần suất vệ sinh bề mặt hằng ngày, theo dõi triệu chứng toàn lớp 10 ngày, khuyến khích cách ly trẻ bệnh đủ thời gian.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="py-5 bg-white">
+      <div class="container">
+        <h2 class="section-title mb-4">4) Đố vui sạch khuẩn</h2>
+        <div class="row g-3">
+          <div class="col-md-6"><div class="card shadow h-100 hoverable"><div class="card-body"><h5 class="fw-bold">Câu 1: Khi nào cần rửa tay?</h5><div class="mt-2 d-grid gap-2"><button class="btn btn-outline-primary quiz btn-glow" data-correct="false">Trước khi đi ngủ thôi</button><button class="btn btn-outline-primary quiz btn-glow" data-correct="true">Trước khi ăn và sau khi đi vệ sinh</button><button class="btn btn-outline-primary quiz btn-glow" data-correct="false">Chỉ khi tay dính màu</button></div></div></div></div>
+          <div class="col-md-6"><div class="card shadow h-100 hoverable"><div class="card-body"><h5 class="fw-bold">Câu 2: Đồ chơi nên…</h5><div class="mt-2 d-grid gap-2"><button class="btn btn-outline-primary quiz btn-glow" data-correct="false">Chia sẻ cho mọi người, không cần rửa</button><button class="btn btn-outline-primary quiz btn-glow" data-correct="true">Vệ sinh hằng ngày, không ngậm mút</button><button class="btn btn-outline-primary quiz btn-glow" data-correct="false">Giấu đi để khỏi bẩn</button></div></div></div></div>
+        </div>
+        <div class="text-center mt-4"><div class="chip">Kết quả: <span id="score">0</span>/2 ⭐</div></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- PAGE: DENGUE (Expanded with popups) -->
+  <section id="page-dengue" class="page">
+    <!-- Banner Carousel -->
+    <div id="dengueBanner" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#dengueBanner" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#dengueBanner" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#dengueBanner" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#dengueBanner" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-bs-target="#dengueBanner" data-bs-slide-to="4" aria-label="Slide 5"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="hinh1.jpg" class="d-block w-100" alt="Hình ảnh phòng chống sốt xuất huyết 1" style="height: 400px; object-fit: contain; background-color: #f8f9fa;">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Phòng chống sốt xuất huyết</h5>
+            <p>Diệt lăng quăng - Không muỗi vằn</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="hinh2.jpg" class="d-block w-100" alt="Hình ảnh phòng chống sốt xuất huyết 2" style="height: 400px; object-fit: contain; background-color: #f8f9fa;">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Vệ sinh môi trường</h5>
+            <p>Loại bỏ nước đọng quanh nhà</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="hinh3.jpg" class="d-block w-100" alt="Hình ảnh phòng chống sốt xuất huyết 3" style="height: 400px; object-fit: contain; background-color: #f8f9fa;">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Bảo vệ cá nhân</h5>
+            <p>Mặc quần áo dài, ngủ màn</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="hinh4.jpg" class="d-block w-100" alt="Hình ảnh phòng chống sốt xuất huyết 4" style="height: 400px; object-fit: contain; background-color: #f8f9fa;">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Cọ rửa dụng cụ chứa nước</h5>
+            <p>Đậy nắp kín, thả cá diệt lăng quăng</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="hinh5.jpg" class="d-block w-100" alt="Hình ảnh phòng chống sốt xuất huyết 5" style="height: 400px; object-fit: contain; background-color: #f8f9fa;">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Khẩu hiệu phòng bệnh</h5>
+            <p>Không có lăng quăng - Không muỗi vằn - Không sốt xuất huyết</p>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#dengueBanner" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#dengueBanner" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <div class="container py-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title mb-0">Bệnh Sốt Xuất Huyết</h2>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-primary btn-sm btn-glow" data-bs-toggle="modal" data-bs-target="#mSeason"><i class="fa-solid fa-calendar-days me-1"></i>Mùa dịch</button>
+          <a class="btn btn-outline-secondary btn-sm btn-glow" href="#"><i class="fa-solid fa-house me-2"></i>Trang chủ</a>
+        </div>
+      </div>
+
+      <div class="alert alert-warning rounded-4"><strong>Tóm tắt:</strong> Do virus <strong>Dengue</strong>, lây qua muỗi vằn <em>Aedes aegypti</em> (muỗi đen, thân & chân có đốm trắng). Muỗi hoạt động ban ngày, mạnh nhất sáng sớm & chiều tối. Dịch từ <strong>tháng 4</strong> đến cuối năm, đỉnh <strong>7–10</strong>. Cả người lớn và trẻ em đều có thể mắc.</div>
+
+      <!-- Causes & Transmission cards with popovers -->
+      <h5 class="mt-3">1) Nguyên nhân & cách lây truyền</h5>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="card border-0 shadow h-100 hoverable" data-bs-toggle="popover" data-bs-title="Virus Dengue" data-bs-content="Muỗi vằn chích người bệnh rồi truyền sang người lành.">
+            <div class="card-body">
+              <div class="fs-2">🦟</div>
+              <h5 class="mt-2">Muỗi vằn Aedes</h5>
+              <p>Muỗi vằn đậu ở quần áo, chăn màn; cắn ban ngày.</p>
+              <button class="btn btn-sm btn-outline-primary btn-glow" data-bs-toggle="modal" data-bs-target="#mLifeCycle">Xem vòng đời</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card border-0 shadow h-100 hoverable" data-bs-toggle="popover" data-bs-title="Môi trường sinh sản" data-bs-content="Ổ nước đọng là nơi muỗi đẻ trứng, nở bọ gậy/lăng quăng.">
+            <div class="card-body">
+              <div class="fs-2">🪣</div>
+              <h5 class="mt-2">Ổ nước đọng</h5>
+              <p>Chum, vại, bể, bát kê chân chạn, lọ hoa, lốp xe…</p>
+              <button class="btn btn-sm btn-outline-success btn-glow" data-bs-toggle="modal" data-bs-target="#mClean">Cách cọ rửa</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card border-0 shadow h-100 hoverable" data-bs-toggle="popover" data-bs-title="Phòng muỗi đốt" data-bs-content="Dùng kem/xịt muỗi; mặc áo quần dài; ngủ màn cả ban ngày.">
+            <div class="card-body">
+              <div class="fs-2">🧴</div>
+              <h5 class="mt-2">Tránh muỗi đốt</h5>
+              <p>Thuốc xịt muỗi, nhang diệt muỗi, vợt muỗi điện…</p>
+              <button class="btn btn-sm btn-outline-warning btn-glow" id="btnTip">Mẹo nhỏ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symptoms -->
+      <h5 class="mt-4">2) Biểu hiện của bệnh</h5>
+      <ul class="cute-list">
+        <li>Sốt cao đột ngột 2–7 ngày, mệt mỏi, đau đầu, đau nhức khớp.</li>
+        <li>Ban đỏ, xuất huyết da, chảy máu cam; <em>nặng</em>: nôn ra máu, đi ngoài phân đen…</li>
+      </ul>
+
+      <!-- Prevention (structured from your text) -->
+      <h5 class="mt-4">3) Cách phòng chống</h5>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card border-0 shadow hoverable">
+            <div class="card-body">
+              <h6 class="fw-bold">A. Bảo vệ cá nhân</h6>
+              <ul class="cute-list">
+                <li>Dùng thuốc xịt muỗi, nhang diệt muỗi, vợt muỗi điện.</li>
+                <li>Thoa kem chống muỗi; trẻ em mặc áo quần dài; <strong>ngủ màn kể cả ban ngày</strong>.</li>
+                <li>Sắp xếp quần áo, đồ vật gọn gàng để muỗi khó trú ẩn.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card border-0 shadow hoverable">
+            <div class="card-body">
+              <h6 class="fw-bold">B. Loại trừ ổ lăng quăng/bọ gậy</h6>
+              <ul class="cute-list">
+                <li>Cọ, súc rửa <strong>chum, vại, phi…</strong> bằng bàn chà để loại trừ trứng bám; <strong>đậy nắp</strong> kín.</li>
+                <li>Thả <strong>cá diệt lăng quăng</strong> cho dụng cụ chứa nước lớn không đậy được.</li>
+                <li><strong>Bát kê chân chạn, lọ hoa, chậu cây:</strong> thay nước ít nhất 1 lần/tuần; cho <strong>muối ăn</strong> hoặc <strong>dầu</strong> vào bát kê; cọ rửa thành để bỏ trứng.</li>
+                <li>Loại bỏ nước đọng quanh nhà: chai, lọ, hộp nhựa, lốp xe hỏng, vỏ gáo dừa…</li>
+                <li>Lấp hốc cây bằng xi măng/cát; sửa máng nước hỏng; <strong>khơi thông cống rãnh</strong> bị tắc.</li>
+                <li>Dọn vệ sinh xung quanh nhà sạch sẽ.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 p-3 rounded-4" style="background:#fff8d9;border:2px dashed var(--sun)">
+        Khẩu hiệu: <strong>“Không có lăng quăng – Không muỗi vằn – Không sốt xuất huyết.”</strong>
+      </div>
+
+      <!-- Popup (Modal): Mùa dịch timeline) -->
+      <div class="modal fade" id="mSeason" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Mùa dịch sốt xuất huyết</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p>Dịch thường bắt đầu từ <strong>tháng 4</strong> và kéo dài đến <strong>cuối năm</strong>, cao nhất vào <strong>tháng 7–10</strong>.</p>
+              <div class="progress" role="progressbar" aria-label="Timeline" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 66%">4 → 12</div>
+              </div>
+              <small class="text-muted d-block mt-2">Theo dõi vệ sinh nước đọng, diệt lăng quăng mỗi tuần trong giai đoạn cao điểm.</small>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Đã hiểu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popup (Modal): Life cycle) -->
+      <div class="modal fade" id="mLifeCycle" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Vòng đời muỗi vằn</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <ol class="cute-list">
+                <li><strong>Trứng</strong> → bám vào thành dụng cụ chứa nước</li>
+                <li><strong>Bọ gậy</strong> → sống trong nước</li>
+                <li><strong>Lăng quăng</strong> → phát triển tiếp</li>
+                <li><strong>Muỗi trưởng thành</strong> → truyền bệnh khi hút máu</li>
+              </ol>
+              <p class="mb-0">Cọ rửa thành dụng cụ để <strong>loại bỏ trứng</strong> là khâu then chốt!</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-success" data-bs-dismiss="modal">Rõ rồi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popup (Modal): Cleaning guide) -->
+      <div class="modal fade" id="mClean" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Cách cọ rửa dụng cụ chứa nước</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <ul class="cute-list">
+                <li>Đổ nước cũ, dùng <strong>bàn chà</strong> chà sát thành trong/ngoài.</li>
+                <li>Súc rửa nhiều lần, đậy <strong>nắp kín</strong> không cho muỗi vào đẻ trứng.</li>
+                <li>Với bể lớn không thể đậy: <strong>thả cá</strong> diệt lăng quăng.</li>
+                <li>Bát kê chân chạn/ lọ hoa: thay nước <strong>ít nhất 1 lần/tuần</strong>; cho <strong>muối</strong> hoặc <strong>dầu</strong>.</li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Xong</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div>
+        <strong>Vì sức khỏe của trẻ và cộng đồng</strong> — Hãy cùng thực hiện các biện pháp phòng bệnh.
+      </div>
+      <div class="d-flex gap-2">
+        <span class="badge text-bg-light">📱 Tối ưu di động</span>
+        <span class="badge text-bg-light">🧒 Thân thiện với trẻ</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confetti container -->
+  <div class="confetti" id="confetti"></div>
+
+  <!-- Audio for slogan -->
+  <audio id="audioSlogan">
+    <source src="https://cdn.pixabay.com/audio/2021/08/04/audio_b3a1f3a7c6.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Router: #, #hfmd, #dengue
+    const pages = {
+      '': document.getElementById('page-home'),
+      '#': document.getElementById('page-home'),
+      '#hfmd': document.getElementById('page-hfmd'),
+      '#dengue': document.getElementById('page-dengue')
+    };
+    function showPage(hash){
+      Object.values(pages).forEach(p=>p && p.classList.remove('active'));
+      (pages[hash] || pages['']).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    window.addEventListener('hashchange', ()=> showPage(location.hash));
+    showPage(location.hash);
+
+    // Enable Bootstrap popovers globally
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => new bootstrap.Popover(el));
+    });
+
+    // Print button
+    document.addEventListener('DOMContentLoaded', function() {
+      const btnPrint = document.getElementById('btnPrint');
+      if(btnPrint) {
+        btnPrint.addEventListener('click', () => window.print());
+      }
+    });
+
+    // Audio button (HFMD hero)
+    document.addEventListener('DOMContentLoaded', function() {
+      const audio = document.getElementById('audioSlogan');
+      document.addEventListener('click', (e)=>{
+        if(e.target.closest('#btnSound')){
+          audio.currentTime = 0; audio.play().catch(()=>{});
+          e.target.closest('#btnSound').classList.add('animate__headShake');
+          setTimeout(()=> e.target.closest('#btnSound').classList.remove('animate__headShake'), 700);
+        }
+      });
+    });
+
+    // Shared confetti
+    function spawnConfetti(count){
+      const holder = document.getElementById('confetti');
+      for(let i=0;i<count;i++){
+        const el = document.createElement('i');
+        el.style.left = Math.random()*100 + 'vw';
+        el.style.background = ['#ff9ac6','#9bb4ff','#b9f3e4','#ffe27a'][Math.floor(Math.random()*4)];
+        el.style.animationDuration = (2.5 + Math.random()*2) + 's';
+        el.style.transform = `rotate(${Math.random()*360}deg)`;
+        holder.appendChild(el);
+        setTimeout(()=> el.remove(), 4200);
+      }
+    }
+
+    // Quiz logic (HFMD scope)
+    document.addEventListener('DOMContentLoaded', function() {
+      let score = 0;
+      document.querySelectorAll('#page-hfmd .quiz').forEach(btn => {
+        btn.addEventListener('click', (e)=>{
+          const correct = e.currentTarget.dataset.correct === 'true';
+          if(correct && !btn.classList.contains('active')){
+            score++; spawnConfetti(20); 
+            e.currentTarget.classList.add('active');
+            e.currentTarget.classList.replace('btn-outline-primary','btn-success');
+          } else {
+            e.currentTarget.classList.add('animate__animated','animate__shakeX');
+            setTimeout(()=> e.currentTarget.classList.remove('animate__animated','animate__shakeX'), 600);
+          }
+          const box = document.querySelector('#page-hfmd #score');
+          if(box) box.textContent = score;
+        });
+      });
+    });
+
+    // Dengue small tip popup (toast)
+    document.addEventListener('DOMContentLoaded', function() {
+      const btnTip = document.getElementById('btnTip');
+      if(btnTip){
+        btnTip.addEventListener('click', ()=>{
+          const t = document.createElement('div');
+          t.className = 'toast align-items-center text-bg-light border-0 show position-fixed bottom-0 end-0 m-3';
+          t.role = 'alert';
+          t.innerHTML = `
+            <div class='d-flex'>
+              <div class='toast-body'>Mẹo: Dùng màn màu sáng & quần áo dài tay vào sáng sớm/ chiều tối.</div>
+              <button type='button' class='btn-close me-2 m-auto' data-bs-dismiss='toast' aria-label='Close'></button>
+            </div>`;
+          document.body.appendChild(t);
+          setTimeout(()=> t.remove(), 3500);
+          spawnConfetti(18);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
